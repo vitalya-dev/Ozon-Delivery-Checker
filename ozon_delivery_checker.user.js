@@ -17,13 +17,12 @@ function initScript() {
 
   switch (state) {
     case 'IN_CART':
-      console.log('[Ozon Checker] Находимся в корзине. Пробуем перейти к оформлению...');
-      clickCheckoutButton();
+      console.log('[Ozon Checker] Находимся в корзине. Запускаем периодическую проверку...');
+      startCartTimer();
       break;
 
     case 'ERROR_ADDRESS':
-      console.log('[Ozon Checker] Обнаружена ошибка адреса (unavailable_default_address). Возвращаемся в корзину...');
-      window.location.href = 'https://www.ozon.ru/cart';
+      handleErrorRedirect();
       break;
 
     case 'SUCCESS_CHECKOUT':
@@ -34,6 +33,25 @@ function initScript() {
       console.log('[Ozon Checker] Неизвестное состояние страницы:', window.location.href);
       break;
   }
+}
+
+function startCartTimer() {
+  console.log('[Ozon Checker] Запускаем таймер проверки корзины...');
+  
+  // 3000 миллисекунд = 3 секунды. Можешь изменить это значение, если нужно быстрее или медленнее.
+  setInterval(() => {
+    console.log('[Ozon Checker] Ищем кнопку оформления...');
+    clickCheckoutButton();
+  }, 3000);
+}
+
+function handleErrorRedirect() {
+  console.log('[Ozon Checker] Обнаружена ошибка адреса. Возвращаемся в корзину через 5 секунд...');
+  
+  // 5000 миллисекунд = 5 секунд паузы перед возвратом
+  setTimeout(() => {
+    window.location.href = 'https://www.ozon.ru/cart';
+  }, 5000);
 }
 
 function checkPageState() {
