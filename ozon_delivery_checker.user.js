@@ -10,8 +10,12 @@
 // ==/UserScript==
 
 async function initScript() {
-  console.log('[Ozon Checker] Скрипт запущен (одиночная проверка)...');
-  setTimeout(checkAndAct, 5000);
+  console.log('[Ozon Checker] Запуск', {
+    url: location.href,
+    topWindow: window === window.top,
+    time: new Date().toISOString()
+  });
+  setTimeout(checkAndAct, 50000);
 }
 
 function notifyUser() {
@@ -29,10 +33,10 @@ function notifyUser() {
       "Priority": "high",
       "Tags": "fire"
     },
-    onload: function(response) {
+    onload: function (response) {
       console.log('[Ozon Checker] Уведомление на телефон (ntfy) успешно отправлено');
     },
-    onerror: function(error) {
+    onerror: function (error) {
       console.log('[Ozon Checker] Ошибка при отправке уведомления:', error);
     }
   });
@@ -45,6 +49,9 @@ function checkAndAct() {
     case 'IN_CART':
       console.log('[Ozon Checker] Находимся в корзине. Ищем кнопку оформления...');
       clickCheckoutButton();
+      // Если переход произошёл — таймер исчезнет при загрузке новой страницы.
+      // Если Ozon проигнорировал клик — попробуем снова.
+      setTimeout(checkAndAct, 15000);
       break;
 
     case 'ERROR_ADDRESS':
