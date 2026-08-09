@@ -15,7 +15,7 @@ async function initScript() {
     topWindow: window === window.top,
     time: new Date().toISOString()
   });
-  setTimeout(checkAndAct, 50000);
+  setTimeout(checkAndAct, 10000);
 }
 
 function notifyUser() {
